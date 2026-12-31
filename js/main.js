@@ -112,6 +112,10 @@
   var media=document.querySelector('.hero-media');
   var video=document.querySelector('.hero-video');
   if(!media||!video) return;
+  var SPEED=0.5;
+  video.defaultPlaybackRate=SPEED; video.playbackRate=SPEED;
+  video.addEventListener('loadedmetadata',function(){ video.playbackRate=SPEED; });
+  video.addEventListener('play',function(){ video.playbackRate=SPEED; }); 
   var fail=function(){ media.classList.add('no-video'); };
   video.addEventListener('error',fail);
   var src=video.querySelector('source');
