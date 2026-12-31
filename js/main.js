@@ -1,5 +1,5 @@
 /* =================================================================
-   UDE. — shared site behavior. Loaded by every page.
+   UDE. - shared site behavior. Loaded by every page.
    ================================================================= */
 
 (function () {
@@ -91,7 +91,7 @@
       });
       if (!res.ok) throw new Error('Request failed');
       statusEl.style.color = '#4ade80';
-      statusEl.textContent = "✔ Message sent — I'll get back to you within 24 hours.";
+      statusEl.textContent = "✔ Message sent. I'll get back to you within 24 hours.";
       nameEl.value = ''; emailEl.value = ''; msgEl.value = '';
     } catch (err) {
       const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
@@ -104,4 +104,21 @@
       btn.textContent = originalText;
     }
   };
+})();
+
+/* Hero video: fall back to the animated illustration if it cannot play,
+   and keep it still for visitors who prefer reduced motion. */
+(function(){
+  var media=document.querySelector('.hero-media');
+  var video=document.querySelector('.hero-video');
+  if(!media||!video) return;
+  var fail=function(){ media.classList.add('no-video'); };
+  video.addEventListener('error',fail);
+  var src=video.querySelector('source');
+  if(src) src.addEventListener('error',fail);
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    video.removeAttribute('autoplay'); video.pause();
+  } else {
+    var p=video.play(); if(p&&p.catch) p.catch(function(){});
+  }
 })();
